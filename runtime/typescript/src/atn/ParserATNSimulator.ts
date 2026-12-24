@@ -494,7 +494,7 @@ export class ParserATNSimulator extends ATNSimulator {
 					}
 
 					assert(remainingOuterContext != null);
-					remainingOuterContext = remainingOuterContext.parent;
+					remainingOuterContext = remainingOuterContext!.parent;
 					s = next;
 				}
 			}
@@ -997,7 +997,7 @@ export class ParserATNSimulator extends ATNSimulator {
 				}
 
 				assert(remainingGlobalContext != null);
-				remainingGlobalContext = remainingGlobalContext.parent;
+				remainingGlobalContext = remainingGlobalContext!.parent;
 				s = next;
 			}
 		}
