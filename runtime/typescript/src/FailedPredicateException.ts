@@ -33,6 +33,7 @@ export class FailedPredicateException extends RecognitionException {
 			recognizer.inputStream,
 			recognizer.context,
 			FailedPredicateException.formatMessage(predicate, message));
+		Object.setPrototypeOf(this, FailedPredicateException.prototype);
 		const s: ATNState = recognizer.interpreter.atn.states[recognizer.state];
 
 		const trans = s.transition(0) as AbstractPredicateTransition;
