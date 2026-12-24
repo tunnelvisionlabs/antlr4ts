@@ -1,4 +1,3 @@
-import "mocha";
 import * as base from "../BaseTest";
 import { TLexer } from "./gen/TLexer";
 import { TParser } from "./gen/TParser";

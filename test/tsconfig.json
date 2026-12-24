@@ -5,7 +5,7 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": ".",
-    "types": ["node"]
+    "types": ["node", "jest"]
   },
   "references": [
     {
