@@ -1,12 +1,12 @@
 {
-  "name": "antlr4ts-root",
-  "version": "0.5.0-dev",
-  "description": "Root project for ANTLR 4 runtime for Typescript",
+  "name": "@designliquido/antlr4ts",
+  "version": "0.5.0",
+  "description": "ANTLR 4 runtime for Typescript",
   "private": true,
   "main": "index.js",
   "scripts": {
     "prepare": "lerna bootstrap",
-    "unlink": "npm uninstall -g antlr4ts antlr4ts-cli",
+    "unlink": "npm uninstall -g @designliquido/antlr4ts @designliquido/antlr4ts-cli",
     "antlr": "lerna run antlr --parallel",
     "reinstall": "npm run unlink && git clean -idx && npm install",
     "lint": "eslint . --ext .ts",
