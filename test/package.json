@@ -11,6 +11,7 @@
     "antlr4ts-test-pattern": "cd tool && antlr4ts ParseTreeMatcherX1.g4 ParseTreeMatcherX2.g4 ParseTreeMatcherX3.g4 ParseTreeMatcherX4.g4 ParseTreeMatcherX5.g4 ParseTreeMatcherX6.g4 ParseTreeMatcherX7.g4 ParseTreeMatcherX8.g4 -no-listener -o gen/matcher",
     "antlr4ts-test-rewriter": "cd tool && antlr4ts RewriterLexer1.g4 RewriterLexer2.g4 RewriterLexer3.g4 -o gen/rewriter",
     "antlr4ts-test-xpath": "cd tool && antlr4ts TestXPath.g4 -no-listener -o gen/xpath",
+    "antlr4ts-test-incremental": "cd tool && antlr4ts TestIncremental1.g4 TestIncrementalJava.g4 -o gen/incremental",
     "tsc": "tsc --build --verbose .",
     "test": "mocha ."
   },

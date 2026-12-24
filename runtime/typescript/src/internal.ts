@@ -193,3 +193,7 @@ export * from "./Parser";
 export * from "./ParserInterpreter";
 export * from "./atn/NotSetTransition";
 export * from "./atn/BasicBlockStartState";
+export * from "./IncrementalParserData";
+export * from "./IncrementalParserRuleContext";
+export * from "./IncrementalTokenStream";
+export * from "./IncrementalParser";

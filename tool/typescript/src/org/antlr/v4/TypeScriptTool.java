@@ -21,6 +21,8 @@ public class TypeScriptTool extends Tool {
 	static {
 		Grammar.parserOptions.add("baseImportPath");
 		Grammar.lexerOptions.add("baseImportPath");
+		Grammar.parserOptions.add("incremental");
+		Grammar.lexerOptions.add("incremental");
 	}
 
 	public TypeScriptTool() {
@@ -75,6 +77,9 @@ public class TypeScriptTool extends Tool {
 
 	@Override
 	public Writer getOutputFileWriter(Grammar g, String fileName) throws IOException {
+		if (Boolean.parseBoolean(g.getOptionString("incremental"))) {
+			grammarOptions.put("incremental", "true");
+		}
 		if (outputDirectory != null) {
 			// output directory is a function of where the grammar file lives
 			// for subdir/T.g4, you get subdir here.  Well, depends on -o etc...
