@@ -4,27 +4,34 @@
  */
 
 import * as assert from "assert";
-import { test, suite } from "@testdeck/mocha";
-import { CharStream } from "../../src/CharStream";
-import { CharStreams } from "../../src/CharStreams";
 
-@suite
-export class TestCharStreams {
-	@test
-	public fromBMPStringHasExpectedSize(): void {
-		let s: CharStream = CharStreams.fromString("hello");
+
+import { CharStream } from "antlr4ts";
+import { CharStreams } from "antlr4ts";
+
+describe("CharStreams", function () {
+
+	it("fromBMPStringHasExpectedSize", function () {
+		const s: CharStream = CharStreams.fromString("hello");
 		assert.strictEqual(5, s.size);
 		assert.strictEqual(0, s.index);
 		assert.strictEqual("hello", s.toString());
-	}
+	});
 
-	@test
-	public fromSMPStringHasExpectedSize(): void {
-		let s: CharStream = CharStreams.fromString("hello 🌎");
+	it("fromStringSupportsOptionalName", function () {
+		const s: CharStream = CharStreams.fromString("hello", "embeddedString");
+		assert.strictEqual(5, s.size);
+		assert.strictEqual(0, s.index);
+		assert.strictEqual("hello", s.toString());
+		assert.strictEqual("embeddedString", s.sourceName);
+	});
+
+	it("fromSMPStringHasExpectedSize", function () {
+		const s: CharStream = CharStreams.fromString("hello 🌎");
 		assert.strictEqual(7, s.size);
 		assert.strictEqual(0, s.index);
 		assert.strictEqual("hello 🌎", s.toString());
-	}
+	});
 
 	// @test
 	// public fromBMPUTF8PathHasExpectedSize(): void {
@@ -226,4 +233,4 @@ export class TestCharStreams {
 	// 	assert.strictEqual("hello 🌎", s.toString());
 	// 	assert.strictEqual(p.toString(), s.sourceName);
 	// }
-}
+});

@@ -1,16 +1,16 @@
-# antlr4ts - TypeScript/JavaScript target for ANTLR 4
+# @designliquido/antlr4ts - TypeScript/JavaScript target for ANTLR 4
 
-[![Join the chat at https://gitter.im/tunnelvisionlabs/antlr4ts](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/tunnelvisionlabs/antlr4ts?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
-[![Build status](https://ci.appveyor.com/api/projects/status/d4gpmnrkfo3tb2t1/branch/master?svg=true)](https://ci.appveyor.com/project/sharwell/antlr4ts/branch/master)
+[![CI](https://github.com/DesignLiquido/antlr4ts/actions/workflows/ci.yml/badge.svg)](https://github.com/DesignLiquido/antlr4ts/actions/workflows/ci.yml)
 
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](./LICENSE)
 
 ## Overview
 
-* **Releases:** See the [GitHub Releases](https://github.com/tunnelvisionlabs/antlr4ts/releases) page for release notes and
+This is a hard fork of https://github.com/tunnelvisionlabs/antlr4ts, apparently discontinued. 
+
+* **Releases:** See the [GitHub Releases](https://github.com/DesignLiquido/antlr4ts/releases) page for release notes and
   links to the distribution
-* **Feedback:** Use [GitHub Issues](https://github.com/tunnelvisionlabs/antlr4ts/issues) for issues (bugs, enhancements,
+* **Feedback:** Use [GitHub Issues](https://github.com/DesignLiquido/antlr4ts/issues) for issues (bugs, enhancements,
   features, and questions)
 
 ## Requirements
@@ -72,10 +72,10 @@ TypeScript 2.0.
 5. Use your grammar in TypeScript
 
     ```typescript
-    import { ANTLRInputStream, CommonTokenStream } from 'antlr4ts';
+    import { CodePointCharStream, CodePointBuffer, CommonTokenStream } from 'antlr4ts';
 
     // Create the lexer and parser
-    let inputStream = new ANTLRInputStream("text");
+    let inputStream = CharStreams.fromString("text")
     let lexer = new MyGrammarLexer(inputStream);
     let tokenStream = new CommonTokenStream(lexer);
     let parser = new MyGrammarParser(tokenStream);
